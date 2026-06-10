@@ -1,0 +1,59 @@
+{
+  "project": {
+    "Title": "Shodwe - Tumbler Premium Store",
+    "Description": "E-commerce website untuk tumbler premium dengan fitur personalisasi nama custom. Website menawarkan pengalaman belanja yang elegant dengan rating 4.9/5 dari 10k+ pelanggan puas. Didesain dengan fokus pada UX/UI modern dan sistem checkout yang user-friendly untuk kehidupan sehari-hari yang lebih stylish.",
+    "TechStack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Bootstrap",
+      "PHP",
+      "MySQL",
+      "Responsive Design"
+    ],
+    "Features": [
+      "Custom Name Engraving",
+      "Product Catalog Management",
+      "Shopping Cart System",
+      "Customer Reviews & Ratings",
+      "Secure Checkout Process",
+      "Order Tracking",
+      "Responsive Mobile Design",
+      "Product Search & Filter",
+      "Admin Dashboard"
+    ],
+    "Link": "https://shodwe.free.nf",
+    "Github": "",
+    "category": "E-Commerce",
+    "highlights": [
+      "10k+ Satisfied Customers",
+      "4.9/5 Customer Rating",
+      "Premium Tumbler Collection",
+      "Custom Personalization",
+      "Fast & Secure Checkout"
+    ],
+    "technologies_detail": {
+      "Frontend": ["HTML5", "CSS3", "JavaScript ES6", "Bootstrap 5"],
+      "Backend": ["PHP", "MySQL"],
+      "Design": ["Responsive Design", "Modern UI/UX", "Custom Animations"]
+    },
+    "status": "Live & Active",
+    "completion_year": "2024"
+  },
+  "seo": {
+    "slug": "shodwe-tumbler-premium-store",
+    "meta_title": "Shodwe - E-commerce Tumbler Premium | Portfolio Project",
+    "meta_description": "Full-stack e-commerce website untuk tumbler premium dengan custom engraving. Rating 4.9/5 dari 10k+ pelanggan.",
+    "keywords": ["e-commerce", "tumbler", "PHP", "MySQL", "online store", "custom engraving"]
+  },
+  "display_options": {
+    "featured": true,
+    "show_on_homepage": true,
+    "badge": "E-Commerce",
+    "color_scheme": {
+      "primary": "#8B6F47",
+      "secondary": "#2C2C2C",
+      "accent": "#D4A574"
+    }
+  }
+}

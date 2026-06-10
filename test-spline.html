@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Spline Robot 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #030014;
+            color: white;
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        h1 {
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            height: 600px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #canvas3d {
+            width: 100%;
+            height: 100%;
+        }
+        .loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(99, 102, 241, 0.2);
+            border-bottom-color: #6366f1;
+            border-radius: 50%;
+            animation: rotation 1s linear infinite;
+        }
+        @keyframes rotation {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        .info {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .warning { color: #f59e0b; }
+    </style>
+</head>
+<body>
+    <h1>🤖 Test Spline Robot 3D</h1>
+    
+    <div class="container">
+        <div class="loader" id="loader"></div>
+        <canvas id="canvas3d"></canvas>
+    </div>
+
+    <div class="info">
+        <h3>Status:</h3>
+        <div id="status" class="status warning">⏳ Loading...</div>
+        <div style="margin-top: 10px; font-size: 12px; color: #888;">
+            <strong>Testing URL:</strong><br>
+            https://prod.spline.design/llHsJqotGJ3bN9IB/scene.splinecode
+        </div>
+    </div>
+
+    <script type="module">
+        import { Application } from 'https://unpkg.com/@splinetool/runtime@1.9.37/build/runtime.js';
+
+        const canvas = document.getElementById('canvas3d');
+        const loader = document.getElementById('loader');
+        const status = document.getElementById('status');
+        
+        // Array of scenes to test
+        const scenes = [
+            'https://prod.spline.design/llHsJqotGJ3bN9IB/scene.splinecode',
+            'https://prod.spline.design/WdZK0RuSKqcGO8Xe/scene.splinecode',
+            'https://prod.spline.design/nIqgroijn-raOqw5/scene.splinecode',
+        ];
+
+        let currentScene = 0;
+
+        async function loadScene(url) {
+            try {
+                status.className = 'status warning';
+                status.innerHTML = '⏳ Loading scene...';
+                
+                const app = new Application(canvas);
+                await app.load(url);
+                
+                loader.style.display = 'none';
+                status.className = 'status success';
+                status.innerHTML = '✅ Success! Robot 3D loaded!<br>Scene URL: ' + url;
+                
+                console.log('✅ Spline scene loaded successfully!');
+                
+            } catch (error) {
+                loader.style.display = 'none';
+                status.className = 'status error';
+                status.innerHTML = '❌ Failed to load<br>Error: ' + error.message + '<br><br>🔄 Trying next scene...';
+                
+                console.error('❌ Error loading scene:', error);
+                
+                // Try next scene after 2 seconds
+                currentScene++;
+                if (currentScene < scenes.length) {
+                    setTimeout(() => {
+                        loader.style.display = 'block';
+                        loadScene(scenes[currentScene]);
+                    }, 2000);
+                } else {
+                    status.innerHTML += '<br><br>💡 Semua scene gagal. Silakan buat scene sendiri di <a href="https://spline.design" target="_blank" style="color: #6366f1;">spline.design</a>';
+                }
+            }
+        }
+
+        // Start loading
+        loadScene(scenes[currentScene]);
+    </script>
+</body>
+</html>
